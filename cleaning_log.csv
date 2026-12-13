@@ -1,0 +1,11 @@
+﻿addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+orders: tam dublikat sətirləri sil,61538,61151,387,[Unikallıq] order_id və bütün sütunları eyni olan 387 surət sətri silindi; ilk sətir saxlanıldı
+orders: boş (N/A) məbləğ,61151,60950,201,[Tamlıq] məbləği 'N/A' olan 201 sətir silindi: gəliri uydurmamaq üçün doldurmaq əvəzinə atıldı
+orders: mənfi məbləğ,60950,60602,348,"[Düzgünlük] amount < 0 olan 348 sətir silindi: sifariş məbləği mənfi ola bilməz, geri qaytarma/səhv olduğunu bilmirik"
+orders: gələcək/dövrdən kənar tarix,60602,60487,115,"[Vaxtında olma] order_date > 2026-12-31 olan 115 sətir silindi (data 2026-cı ili əhatə edir, 2027 tarixli sifariş mümkün deyil)"
+orders: kənar qiymətlər (outlier),60487,60365,122,"[Dəqiqlik] amount > 1,443.35 olan 122 sətir silindi (hədd = exp(Q3_log + 3.0*IQR_log)); median-dan ~500 dəfə böyük, daxiletmə xətası xarakterlidir"
+orders: status yazılışı,60365,60365,15061,[Ardıcıllıq] 'Completed' -> 'completed': 15061 sətirdə yazılış vahidləşdirildi (sətir silinmədi)
+customers: təkrar customer_id,2167,2151,16,[Unikallıq] 16 təkrar müştəri sətri silindi; olmasaydı merge(validate='m:1') xəta verərdi / sifarişlər ikiqat sayılardı
+customers: şəhər adlarının vahidləşdirilməsi,2151,2151,1297,"[Ardıcıllıq] 11 fərqli yazılış -> 4 şəhər; 1297 sətir dəyişdi (boşluq, böyük/kiçik hərf, Gence/GANJA/BAKU/Sumgait/Lankaran)"
+customers: telefon formatı,2151,2151,2151,"[Ardıcıllıq] 3 format ('+994 50 ...', '050-...', '(055) ...') -> '+994XXXXXXXXX'; 2151 sətir dəyişdi"
+"merge: orders ⟕ customers (validate=m:1, indicator=True)",60365,59553,812,"[Düzgünlük] müştərisi tapılmayan 812 sifariş (customer_id müştəri cədvəlində yox) analitikadan çıxarıldı, orphan_orders.csv-yə karantinə qoyuldu: şəhərə aid edilə bilməz, amma silinmir ki, mənbə problemi izlənsin"
